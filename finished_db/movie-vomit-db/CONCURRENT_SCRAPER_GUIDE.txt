@@ -1,0 +1,270 @@
+╔══════════════════════════════════════════════════════════════╗
+║                                                              ║
+║          CONCURRENT SCRAPER - 3-5x FASTER!                   ║
+║          With 2-second delay (safe & respectful)             ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝
+
+🚀 SPEED COMPARISON
+══════════════════════════════════════════════════════════════
+
+Old scraper (sequential):
+  1000 IDs × 2 seconds = 33-35 minutes ⏱️
+
+New concurrent scraper (3 parallel):
+  1000 IDs × 2 seconds ÷ 3 = 11-12 minutes ⚡
+
+New concurrent scraper (5 parallel):
+  1000 IDs × 2 seconds ÷ 5 = 6-7 minutes ⚡⚡
+
+══════════════════════════════════════════════════════════════
+
+✨ FEATURES
+══════════════════════════════════════════════════════════════
+
+✅ 3-5 parallel requests (you choose!)
+✅ 2 second delay maintained (respectful)
+✅ Checkpointing (resume if interrupted)
+✅ Progress tracking
+✅ Same vote detection as before
+✅ Safe for the server
+
+══════════════════════════════════════════════════════════════
+
+🎯 BASIC USAGE
+══════════════════════════════════════════════════════════════
+
+# Default: 3 concurrent, IDs 1-1000
+python scripts/concurrent_scraper.py
+
+# 5 concurrent for extra speed
+python scripts/concurrent_scraper.py --concurrent 5
+
+# Target recent movies (1031000-1032000)
+python scripts/concurrent_scraper.py --start-id 1031000 --end-id 1032000 --concurrent 5
+
+# Smaller test (IDs 1-100)
+python scripts/concurrent_scraper.py --start-id 1 --end-id 100 --concurrent 3
+
+══════════════════════════════════════════════════════════════
+
+⚙️  ALL OPTIONS
+══════════════════════════════════════════════════════════════
+
+--start-id [ID]        Starting movie ID (default: 1)
+--end-id [ID]          Ending movie ID (default: 1000)
+--concurrent [N]       Parallel requests (default: 3, max: 10)
+--delay [SECONDS]      Delay between requests (default: 2.0)
+--no-resume            Start fresh (ignore checkpoint)
+
+Examples:
+
+# Conservative (3 parallel)
+python scripts/concurrent_scraper.py --concurrent 3
+
+# Faster (5 parallel)
+python scripts/concurrent_scraper.py --concurrent 5
+
+# Maximum safe speed (10 parallel - use carefully!)
+python scripts/concurrent_scraper.py --concurrent 10
+
+══════════════════════════════════════════════════════════════
+
+💾 CHECKPOINTING
+══════════════════════════════════════════════════════════════
+
+The scraper automatically saves progress every 100 movies!
+
+If interrupted (Ctrl+C or crash):
+  1. Just run the same command again
+  2. It will ask: "Resume from checkpoint? (y/n)"
+  3. Type 'y' to continue where you left off
+
+Example:
+  $ python scripts/concurrent_scraper.py --start-id 1 --end-id 5000
+  [scraping...]
+  [You press Ctrl+C at ID 2543]
+  
+  $ python scripts/concurrent_scraper.py --start-id 1 --end-id 5000
+  📂 Found checkpoint from 2024-10-30T15:23:45
+     Last processed ID: 2543
+  
+  Resume from checkpoint? (y/n): y
+  📂 Resuming from ID 2544
+  [continues from where it left off!]
+
+══════════════════════════════════════════════════════════════
+
+📊 TIME ESTIMATES
+══════════════════════════════════════════════════════════════
+
+For 2-second delay:
+
+IDs to scan | 3 concurrent | 5 concurrent | 10 concurrent
+------------|--------------|--------------|---------------
+100 IDs     | ~1 min       | ~40 sec      | ~20 sec
+1,000 IDs   | ~11 min      | ~7 min       | ~3.5 min
+5,000 IDs   | ~55 min      | ~33 min      | ~17 min
+10,000 IDs  | ~1.8 hrs     | ~1.1 hrs     | ~33 min
+50,000 IDs  | ~9 hrs       | ~5.5 hrs     | ~2.8 hrs
+100,000 IDs | ~18 hrs      | ~11 hrs      | ~5.5 hrs
+
+(Times are approximate - actual time depends on network speed)
+
+══════════════════════════════════════════════════════════════
+
+🎯 RECOMMENDED STRATEGIES
+══════════════════════════════════════════════════════════════
+
+STRATEGY 1: Quick Test (2 minutes)
+───────────────────────────────────────────────────────────────
+python scripts/concurrent_scraper.py \
+  --start-id 1031000 --end-id 1031100 \
+  --concurrent 5
+
+Scans 100 recent IDs to verify everything works.
+
+STRATEGY 2: Recent Movies (7-8 minutes)
+───────────────────────────────────────────────────────────────
+python scripts/concurrent_scraper.py \
+  --start-id 1031000 --end-id 1032000 \
+  --concurrent 5
+
+Gets ~600-800 recent movies (high success rate).
+
+STRATEGY 3: Large Batch (1-2 hours)
+───────────────────────────────────────────────────────────────
+python scripts/concurrent_scraper.py \
+  --start-id 1030000 --end-id 1035000 \
+  --concurrent 5
+
+Scans 5000 IDs for ~3000-4000 movies.
+
+STRATEGY 4: Everything (overnight)
+───────────────────────────────────────────────────────────────
+python scripts/concurrent_scraper.py \
+  --start-id 1 --end-id 1035000 \
+  --concurrent 5
+
+Comprehensive database build (run overnight).
+
+══════════════════════════════════════════════════════════════
+
+⚠️  SAFETY NOTES
+══════════════════════════════════════════════════════════════
+
+✅ SAFE: 3-5 concurrent requests with 2 second delay
+✅ SAFE: 10 concurrent with 2 second delay (max recommended)
+⚠️  RISKY: More than 10 concurrent
+⚠️  RISKY: Delay less than 2 seconds
+
+The scraper enforces:
+  - Maximum 10 concurrent requests
+  - Minimum 1 second delay
+
+These limits protect both you and the server!
+
+══════════════════════════════════════════════════════════════
+
+🎬 EXAMPLE SESSION
+══════════════════════════════════════════════════════════════
+
+$ python scripts/concurrent_scraper.py \
+    --start-id 1031000 --end-id 1031500 --concurrent 5
+
+======================================================================
+CONCURRENT SCRAPER - 5 parallel requests
+Scanning movie IDs from 1031000 to 1031500
+Delay: 2.0s between requests (respectful mode)
+======================================================================
+
+🚀 Starting concurrent scraping...
+   IDs to check: 500
+   Concurrent requests: 5
+   Estimated time: 3.3 minutes
+======================================================================
+
+  [12/500] ID 1031012: ✓ Bring Her Back (2025) - ✓ Has vomit
+    └─ Timestamps: 00:00:15, 00:18:55, 00:45:15
+  [23/500] ID 1031023: ✓ The Exorcist (1973) - ✓ Has vomit
+  [45/500] ID 1031045: ✓ Jaws (1975) - ✗ No vomit
+  [89/500] Checked 40 empty IDs so far... (found 35 movies)
+
+💾 Checkpoint saved: processed up to ID 1031100
+
+--- Progress: 100/500 IDs processed (71 movies found) ---
+
+  [156/500] ID 1031156: ✓ IT Chapter Two (2019) - ✓ Has vomit
+  ...
+
+======================================================================
+CONCURRENT SCRAPING COMPLETE!
+======================================================================
+📊 ID Range: 1031000 to 1031500 (500 IDs checked)
+✓ Valid movies found: 342
+⏭️  Already in database: 0
+⚠️  Empty IDs (no movie): 151
+❌ Errors: 7
+📈 Success rate: 68.4% of IDs had valid movies
+
+📚 Total movies in database: 417
+   Movies with vomit: 245
+   Movies without vomit: 172
+   Total timestamps: 587
+
+✓ Checkpoint cleared (completed successfully)
+
+✓ Concurrent scraping complete!
+======================================================================
+
+══════════════════════════════════════════════════════════════
+
+🆚 WHEN TO USE WHICH SCRAPER?
+══════════════════════════════════════════════════════════════
+
+setup_database.py (Sequential):
+  ✓ Simple, straightforward
+  ✓ Testing/debugging
+  ✓ Small batches (<100 IDs)
+  ✗ Slow for large batches
+
+concurrent_scraper.py (Parallel):
+  ✓ 3-5x faster
+  ✓ Large batches (1000+ IDs)
+  ✓ Checkpointing/resuming
+  ✓ Better for building full database
+  ✗ Slightly more complex
+
+My recommendation: Use concurrent_scraper.py for anything over 200 IDs!
+
+══════════════════════════════════════════════════════════════
+
+🎯 YOUR NEXT STEPS
+══════════════════════════════════════════════════════════════
+
+1. Test with recent movies:
+   python scripts/concurrent_scraper.py \
+     --start-id 1031000 --end-id 1031100 --concurrent 5
+
+2. If that works, do a larger batch:
+   python scripts/concurrent_scraper.py \
+     --start-id 1031000 --end-id 1032000 --concurrent 5
+
+3. View your growing database:
+   python -c "from src.database import MovieDatabase; \
+     db = MovieDatabase('data/movies.db'); \
+     stats = db.get_stats(); \
+     print(f'Movies: {stats[\"total_movies\"]} | With vomit: {stats[\"movies_with_vomit\"]}'); \
+     db.close()"
+
+══════════════════════════════════════════════════════════════
+
+🎉 ENJOY YOUR 3-5x SPEEDUP!
+══════════════════════════════════════════════════════════════
+
+With 5 concurrent requests, you can build a database of 10,000
+movies in just over 1 hour instead of 5+ hours!
+
+Happy fast scraping! ⚡✨
+
+══════════════════════════════════════════════════════════════

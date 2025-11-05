@@ -1,0 +1,206 @@
+╔══════════════════════════════════════════════════════════════╗
+║                                                              ║
+║         MOVIE VOMIT DATABASE - GETTING STARTED               ║
+║         Scan IDs 1-1000 Method (No Login Required)          ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝
+
+🎯 THE SIMPLE APPROACH
+══════════════════════════════════════════════════════════════
+
+Instead of browsing trigger lists (which requires login), we:
+1. Try URLs like: doesthedogdie.com/media/1, /media/2, /media/3...
+2. Save only the movies that actually exist
+3. Skip the 404s (empty IDs) automatically
+
+══════════════════════════════════════════════════════════════
+
+🚀 3-STEP QUICKSTART
+══════════════════════════════════════════════════════════════
+
+1️⃣  Extract and Install (2 minutes)
+   
+   tar -xzf movie-vomit-db-updated.tar.gz
+   cd movie-vomit-db
+   pip install -r requirements.txt
+
+2️⃣  Scrape Movies (35-40 minutes for IDs 1-1000)
+   
+   python scripts/setup_database.py
+   
+   This will:
+   - Try IDs 1 through 1000
+   - Save ~600-800 valid movies
+   - Skip ~200-400 empty IDs (normal!)
+   - Wait 2 seconds between requests (respectful)
+
+3️⃣  Check Your Database
+   
+   python -c "from src.database import MovieDatabase; db = MovieDatabase('data/movies.db'); print(db.get_stats()); db.close()"
+
+══════════════════════════════════════════════════════════════
+
+📊 WHAT TO EXPECT
+══════════════════════════════════════════════════════════════
+
+For IDs 1-1000:
+  ✓ Valid movies found: ~600-800
+  ⚠️ Empty IDs (404): ~200-400  ← This is NORMAL!
+  ⏱️ Total time: ~35-40 minutes
+  💾 Database size: ~100-150 KB
+
+Example output:
+  [1/1000] ID 1: ⚠️ Movie not found  ← Normal
+  [2/1000] ID 2: ✓ The Exorcist (1973) - ✓ Has vomit
+  [3/1000] ID 3: ⚠️ Movie not found  ← Normal
+  [4/1000] ID 4: ✓ IT Chapter Two (2019) - ✓ Has vomit
+  ...
+
+══════════════════════════════════════════════════════════════
+
+⚙️  CUSTOMIZE THE RANGE
+══════════════════════════════════════════════════════════════
+
+Scrape different ID ranges:
+
+  # Just the first 100 IDs (quick test - 3-5 minutes)
+  python scripts/setup_database.py --start-id 1 --end-id 100
+
+  # IDs 1-500
+  python scripts/setup_database.py --start-id 1 --end-id 500
+
+  # IDs 1000-2000
+  python scripts/setup_database.py --start-id 1000 --end-id 2000
+
+  # Recent movies (around ID 1031000 as of Oct 2025)
+  python scripts/setup_database.py --start-id 1030000 --end-id 1031000
+
+══════════════════════════════════════════════════════════════
+
+📁 PROJECT FILES
+══════════════════════════════════════════════════════════════
+
+movie-vomit-db/
+├── src/
+│   ├── database.py        ← Database operations
+│   └── scraper.py         ← ID scanning logic
+├── scripts/
+│   └── setup_database.py  ← Run this to start!
+├── data/
+│   └── movies.db          ← Your database (created automatically)
+├── logs/
+│   └── scraper.log        ← Detailed logs
+├── config.py              ← Settings (2sec delay, etc.)
+└── requirements.txt       ← Dependencies
+
+══════════════════════════════════════════════════════════════
+
+💡 KEY FEATURES
+══════════════════════════════════════════════════════════════
+
+✅ No authentication needed - works right now!
+✅ Automatic 404 handling - skips empty IDs
+✅ Respectful scraping - 2 second delays
+✅ Progress tracking - see what's happening
+✅ Timestamp consolidation - merges similar times
+✅ Duplicate prevention - won't add same movie twice
+
+══════════════════════════════════════════════════════════════
+
+🔍 SEARCH YOUR DATABASE
+══════════════════════════════════════════════════════════════
+
+Python:
+  from src.database import MovieDatabase
+  
+  db = MovieDatabase('data/movies.db')
+  results = db.search_movies("exorcist")
+  for movie in results:
+      print(movie)
+  db.close()
+
+SQL:
+  sqlite3 data/movies.db "SELECT * FROM movies WHERE has_vomit=1 LIMIT 10;"
+
+══════════════════════════════════════════════════════════════
+
+⚠️  IMPORTANT NOTES
+══════════════════════════════════════════════════════════════
+
+1. The 2-second delay is REQUIRED
+   - Don't change it to be faster
+   - Protects DoesTheDogDie.com servers
+   - May get blocked if too aggressive
+
+2. 404 errors are NORMAL
+   - Not every ID has a movie
+   - The scraper handles this automatically
+   - Just keep it running!
+
+3. Check the logs
+   - See logs/scraper.log for details
+   - Shows every request and result
+   - Useful for troubleshooting
+
+══════════════════════════════════════════════════════════════
+
+📈 SCALING UP
+══════════════════════════════════════════════════════════════
+
+Once IDs 1-1000 work:
+
+1. Try 1-5000 (will take ~3 hours)
+   python scripts/setup_database.py --start-id 1 --end-id 5000
+
+2. Try 1-10000 (will take ~6 hours)
+   python scripts/setup_database.py --start-id 1 --end-id 10000
+
+3. Run overnight for large ranges
+   nohup python scripts/setup_database.py --start-id 1 --end-id 50000 &
+
+══════════════════════════════════════════════════════════════
+
+🎬 EXAMPLE SESSION
+══════════════════════════════════════════════════════════════
+
+$ cd movie-vomit-db
+$ pip install -r requirements.txt
+Successfully installed httpx-0.27.0 beautifulsoup4-4.12.3...
+
+$ python scripts/setup_database.py --start-id 1 --end-id 100
+======================================================================
+Scanning movie IDs from 1 to 100
+Only valid movies will be saved to database
+======================================================================
+Database initialized at /path/to/data/movies.db
+Generating movie URLs from ID range 1 to 100
+======================================================================
+
+Scanning 100 IDs for valid movies...
+  [5/100] ID 5: ✓ The Shining (1980) - ✓ Has vomit
+  [12/100] ID 12: ✓ The Exorcist (1973) - ✓ Has vomit
+     └─ Timestamps: 00:45:30, 01:20:15
+  [27/100] ID 27: ✓ Jaws (1975) - ✗ No vomit
+
+--- Progress: 50/100 IDs checked (43 movies found) ---
+
+======================================================================
+SCANNING COMPLETE!
+======================================================================
+✓ Valid movies found: 67
+⚠️ Empty IDs (no movie): 33
+📈 Success rate: 67.0% of IDs had valid movies
+📚 Total movies in database: 67
+
+Done!
+
+══════════════════════════════════════════════════════════════
+
+🎉 YOU'RE READY!
+══════════════════════════════════════════════════════════════
+
+Just run:  python scripts/setup_database.py
+
+And let it work! ✨
+
+══════════════════════════════════════════════════════════════
